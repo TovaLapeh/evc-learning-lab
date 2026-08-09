@@ -1,0 +1,9 @@
+{
+  "appTitle": "מערכת עיבוד מסמכים חכמה",
+  "dashboard": "לוח בקרה",
+  "documents": "מסמכים",
+ "upload": {
+  "selectFile": "בחר קובץ PDF",
+  "upload": "העלה קובץ"
+}
+}

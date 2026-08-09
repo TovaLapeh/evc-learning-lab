@@ -1,0 +1,40 @@
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment
+.env
+.env.*
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prisma
+prisma/dev.db
+
+# Uploaded files (stored locally until GCS is introduced)
+apps/api/uploads/
+
+# Coverage
+coverage/
+
+# Cache
+.cache/
+
+# Turbo
+.turbo/

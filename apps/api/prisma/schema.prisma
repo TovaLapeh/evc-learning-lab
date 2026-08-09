@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Document {
+  id           String   @id @default(uuid())
+
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+
+  status       String   @default("UPLOADED")
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

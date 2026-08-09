@@ -1,0 +1,9 @@
+{
+  "appTitle": "Smart Document Processing Platform",
+  "dashboard": "Dashboard",
+  "documents": "Documents",
+"upload": {
+  "selectFile": "Select PDF",
+  "upload": "Upload"
+}
+}
