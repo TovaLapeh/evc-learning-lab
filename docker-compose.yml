@@ -3,27 +3,43 @@ services:
     image: postgres:17
     container_name: evc-postgres
     restart: always
-
     environment:
       POSTGRES_USER: evc_user
       POSTGRES_PASSWORD: evc_password
       POSTGRES_DB: evc_documents
-
     ports:
       - "5432:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
 
   redis:
     image: redis:7
     container_name: evc-redis
     restart: always
-
     ports:
       - "6379:6379"
 
+  pubsub-emulator:
+    image: google/cloud-sdk:emulators
+    container_name: evc-pubsub
+    restart: always
+    ports:
+      - "8085:8085"
+    command: >
+      gcloud beta emulators pubsub start
+      --host-port=0.0.0.0:8085
+      --project=evc-local-project
+
+  gcs-emulator:
+    image: fsouza/fake-gcs-server:latest
+    container_name: evc-gcs
+    restart: always
+    ports:
+      - "4443:4443"
+    command: -scheme http -public-host localhost:4443
+    volumes:
+      - gcs_data:/data
 
 volumes:
   postgres_data:
+  gcs_data:

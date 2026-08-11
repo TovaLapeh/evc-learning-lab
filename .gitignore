@@ -38,3 +38,4 @@ coverage/
 
 # Turbo
 .turbo/
+!apps/processor/.env.example
